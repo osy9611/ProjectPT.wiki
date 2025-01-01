@@ -1,1 +1,1 @@
-[11](https://github.com/osy9611/ProjectPT/wiki/DataTable)
+[DataTable](https://github.com/osy9611/ProjectPT/wiki/DataTable)
