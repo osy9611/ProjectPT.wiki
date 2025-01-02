@@ -51,4 +51,17 @@ Unity 프로젝트를 진행하면서 구현했던 TableGenerator를
         - Import CSV Data
             - 생성된 Data Table 파일을 기반으로 CSV 데이터를 Export 하도록 구현
             - 이때 데이터를 등록하면서 직렬화를 진행해 .byte 파일을 저장할 수 있도록 구현함
-                - 코드일부
+                - 문제상황
+                    - 해당 부분을 구현하다가 이전의 FArchieve 직렬화는 해당 오류가 없다가 최근 버전부터 생기는 문제인거 같다.
+                        
+                        ```cpp
+                        FArchive does not support FObjectPtr serialization. Use FArchiveUObject instead.
+                        ```
+                        
+                    - 다음과 같은 방법으로 해당 부분의 오류를 해결했음
+                        
+                        ```cpp
+                        TArray<uint8> BinaryData;
+                        FMemoryWriter MemoryWriter(BinaryData, true);
+                        FObjectAndNameAsStringProxyArchive Ar(MemoryWriter, false);
+                        ```
