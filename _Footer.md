@@ -4,4 +4,4 @@
 * [AssetManager](https://github.com/osy9611/ProjectPT/wiki/AssetManager)
 
 
-* [CameraManager](https://github.com/osy9611/ProjectPT/wiki/Camera-System)
+* [CameraSystem](https://github.com/osy9611/ProjectPT/wiki/Camera-System)
