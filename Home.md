@@ -5,5 +5,5 @@ Unity 프로젝트에서 작업했던 경험을 토대로 Unreal을 공부하면
 위키에는 Unity에서 사용했던 기술(TableGenerator, AssetManager 등)을 Unreal과 비교하면서 적용한 기록 및 Unreal의 시스템(GAS, Experience 등)을 정리하려고 합니다.
 
 Unity 프로젝트를 경험하면서 작업한 코드들은 다음 링크에서 확인이 가능합니다.
-(https://github.com/osy9611/ProjectT/blob/main/Client/Assets/Script/Managers/InputManager.cs)
+(https://github.com/osy9611/ProjectT)
 
