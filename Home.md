@@ -8,3 +8,12 @@ Unity 프로젝트를 경험하면서 작업한 코드들은 다음 링크에서
 
 (https://github.com/osy9611/ProjectT)
 
+* [DataTable](https://github.com/osy9611/ProjectPT/wiki/DataTable)
+
+
+* [AssetManager](https://github.com/osy9611/ProjectPT/wiki/AssetManager)
+
+
+* [CameraSystem](https://github.com/osy9611/ProjectPT/wiki/Camera-System)
+
+* [InputSystem](https://github.com/osy9611/ProjectPT/wiki/InputSystem)
