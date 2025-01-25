@@ -1,6 +1,5 @@
-# 데이터 테이블
-
 <aside>
+
 Unity 프로젝트를 진행하면서 구현했던 TableGenerator를 
 언리얼의 DataTable 을 이용해서 만든 내용을 기록
 
