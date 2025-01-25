@@ -1,5 +1,3 @@
-# Input System
-
 <aside>
 
 Unity의 InputSystem을 사용하고 적용했던 사례를 간단히 정리하고
