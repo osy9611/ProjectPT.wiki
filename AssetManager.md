@@ -1,4 +1,5 @@
 <aside>
+
 Unity에서는 Addressable을 사용해서 리소스를 관리했었다. Unreal의 AssetManager와 비교해 차이점을 정리했다.
 
 </aside>
