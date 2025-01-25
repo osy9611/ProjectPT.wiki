@@ -1,6 +1,3 @@
-# SoundSubSystem
-
-### SoundSubsystem
 
 **Unity의 SoundManager 간단 정리**
 
