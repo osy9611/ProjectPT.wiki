@@ -1,5 +1,3 @@
-# Experience
-
 <aside>
 
 Unreal Lyra Experience를 분석하고 적용해본 내용을 기록하기 위해서 작성함
