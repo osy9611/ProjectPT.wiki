@@ -1,5 +1,3 @@
-# CameraSystem
-
 <aside>
 라이라의 카메라 시스템에 대한 분석을 한 후 ProjectPT에 적용을 했다.
 처음에는 SpringArm으로 구현을 진행했으나 다양한 카메라 모드를 설정하고 싶어서 분석을 진행했음
