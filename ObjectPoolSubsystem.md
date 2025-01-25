@@ -1,5 +1,3 @@
-# ObjectPoolSubsystem
-
 <aside>
 
 Unity에서도 GC 최적화를 위한 ObjectPool을 통한 오브젝트 재사용을 하는것이 좋다.
