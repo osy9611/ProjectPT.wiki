@@ -111,3 +111,45 @@ Unreal Lyra Experience를 분석하고 적용해본 내용을 기록하기 위�
 - 로드가 완료되었다면 OnExperienceLoaded 델리게이트에 등록한 함수를 호출한다.
     - 게임 모드에서 Experience 데이터를 로드하는 과정은 비동기 적으로 이루어진다.
     비동기로 로드가 된다는 것은 정확한 완료 시점을 예측하기 어렵기 때문에 델리게이트에 관련 로직을 등록함
+
+**PTCommonSessionSubsystem**
+
+- 기존의 Lyra에서는 GameFeature와 ExperienceDefinition을 이용해 각 씬을 갱신하거나 Experience를 관리한다.
+- 해당 프로젝트에서도 GameFeature를 이용하는 것이 좋지만 Experinece 방식을 좀 더 이해하기 위해서 CommonSessionSubsystem을 구현했다.
+- MoveSessionByTableID
+    - 씬에 관련된 데이터 테이블을 기반으로 씬이동을 진행한다.
+        
+        ```csharp
+        void UPTCommonSessionSubsystem::MoveSessionByTableID(int32 TableNo)
+        {
+        	if (UDataManagerSubsystem* DataManager = GetGameInstance()->GetSubsystem<UDataManagerSubsystem>())
+        	{
+        		FSceneData* SceneData = DataManager->FindData<FSceneData>(FString::FromInt(TableNo));
+        		if (!SceneData)
+        		{
+        			UE_LOG(PTLog, Error, TEXT("[PTCommonSessionSubSystem] This SceneData Is nullptr TableNo %s"), *FString::FromInt(TableNo));
+        			return;
+        		}
+        
+        		if (UPTAudioSubsystem* AudioComponent = GetGameInstance()->GetSubsystem<UPTAudioSubsystem>())
+        		{
+        			AudioComponent->UnRegisterData();
+        			AudioComponent->RegisterPlaySoundAfterSceneLoading(SceneData->BGMPath);
+        		}
+        
+        		UPTAssetManager& AssetManager = UPTAssetManager::Get();
+        		AssetManager.AsynchronusLoadAsset(SceneData->DataPath, [&](UObject* result)
+        			{
+        				if (UPTSceneData* SceneData = Cast<UPTSceneData>(result))
+        				{
+        					UMoveSessionData* MoveSessionData = SceneData->CreateMoveSessionData();
+        
+        					if (MoveSessionData)
+        					{
+        						GetWorld()->ServerTravel(MoveSessionData->CreateURL());
+        					}
+        				}
+        			});
+        	}
+        }
+        ```
