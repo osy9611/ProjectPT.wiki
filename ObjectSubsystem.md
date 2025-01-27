@@ -13,7 +13,7 @@ Unity 프로젝트를 작업할때 ObjectManager를 따로 구현해서 만들�
     - 몬스터와 캐릭터 데미지 계산 및 몬스터 AI 오브젝트 생성을 위해 구현.
     - 서버에서 받은 데미지 결과 값 및 상태 변경을 빠르게 접근하기 위해 사용.
 - Unreal에서의 ObjectSubsystem 구현 이유
-    - GAS를 통한 데미지 처리, AI 생성 및 관리를 일원화하여 프로젝트의 최적화를 달성
+    - GAS를 통한 데미지 처리, AI 생성 및 관리를 위해 구현
 
 ### UPTObjectSubsystem
 
