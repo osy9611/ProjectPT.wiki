@@ -50,11 +50,62 @@
         <p align=><img src="https://github.com/user-attachments/assets/47299439-f9bd-449e-a0b9-3e235b5dff54" width="70%" height="70%"></p>
         
     - 벽에 붙어있으면 카메라 Offset을 조정하는 로직 추가
-        <p align=><img src="https://github.com/user-attachments/assets/6b4e8973-7da0-4a47-854e-fcc56788bc5f" width="50%" height="50%"></p>
+        
+        ```csharp
+        void UPTCameraMode_ThirdPerson::UpdatePreventPentration(float DeltaTime)
+        {
+        	FVector PivotLocation = GetPivotLocation();
+        	FVector DesiredCameraPosition = View.Location;
+        	FVector Direction = DesiredCameraPosition - PivotLocation;
+        	FHitResult HitResult;
+        	FCollisionQueryParams QueryParams;
+        	QueryParams.AddIgnoredActor(GetTargetActor());
+        
+        	float DistBlockedPct = 1.0f;
+        	bool bHit = GetWorld()->SweepSingleByChannel(
+        		HitResult,
+        		PivotLocation,
+        		DesiredCameraPosition,
+        		FQuat::Identity,
+        		ECC_Camera,
+        		FCollisionShape::MakeSphere(CameraCollisionRadius),
+        		QueryParams
+        	);
+        
+        	if (bHit)
+        	{
+        		FVector AdjustedLocation = HitResult.Location - Direction.GetSafeNormal();
+        		View.Location = AdjustedLocation;
+        	}
+        }
+        ```
         
 - HeroComponent에서 CameraMode를 등록할 수 있도록 구현진행
     - HeroComponent에는 기본 CameraMode와 GAS에 사용되는 CameraMode를 저장해 카메라 모드를 등록
-        <p align=><img src="https://github.com/user-attachments/assets/4e3c858b-6176-40ab-b1f0-936698b33303" width="50%" height="50%"></p>
+    - 주요코드
+        
+        ```csharp
+        TSubclassOf<UPTCameraMode> UPTHeroComponent::DetermineCameraMode() const
+        {
+        	if (AbilityCameraMode)
+        		return AbilityCameraMode;
+        
+        	const APawn* Pawn = GetPawn<APawn>();
+        
+        	if (!Pawn)
+        		return nullptr;
+        
+        	if (UPTPawnExtensionComponent* PawnExtComp = UPTPawnExtensionComponent::FindPawnExtensionComponent(Pawn))
+        	{
+        		if (const UPTPawnData* PawnData = PawnExtComp->GetPawnData<UPTPawnData>())
+        		{
+        			return PawnData->DefaultCameraMode;
+        		}
+        	}
+        
+        	return TSubclassOf<UPTCameraMode>();
+        }
+        ```
         
     - GA_FireZoom에서는 어빌리티가 시작되면 해당 모드를 전환하도록 수정함
         <p align=><img src="https://github.com/user-attachments/assets/a88570fd-5baa-4cc5-b836-58f2bf0095eb" width="50%" height="50%"></p>
