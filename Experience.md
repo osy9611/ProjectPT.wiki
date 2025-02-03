@@ -1,3 +1,5 @@
+# Experience
+
 <aside>
 
 Unreal Lyra Experience를 분석하고 적용해본 내용을 기록하기 위해서 작성함
@@ -62,25 +64,10 @@ Unreal Lyra Experience를 분석하고 적용해본 내용을 기록하기 위�
     
 - OnExperienceLoaded
     - Experience의 데이터 로드가 완료가 되었다면 데이터를 기반으로 초기 설정을 진행한다.
-    - ProjectPT에서는 UI, AI Actor에 대한 데이터가 Experience 데이터에 들어가있기 때문에 로드가 완료 되었다면 AI 및 UI Widget을 해당 부분에서 생성하도록 구현했다.
         
         ```csharp
         void APTGameModeBase::OnExperienceLoaded(const UPTExperienceDefinition* CurrentExperience)
         {
-        	if (CurrentExperience->DefaultWidgetData)
-        	{
-        		const_cast<UPTExperienceDefinition*>(CurrentExperience)->RegisterWidgetData(GetWorld());
-        	}
-        
-        	if (CurrentExperience->AIPawnData)
-        	{
-        		if (UPTObjectSubsystem* ObjectSubSystem = GetWorld()->GetSubsystem<UPTObjectSubsystem>())
-        		{
-        			FGameplayTag GameplayTag = UGameplayTagsManager::Get().RequestGameplayTag(FName(TEXT("Spawn.Monster")));
-        			ObjectSubSystem->SpawnAIActor(CurrentExperience->AIPawnData.Get(), GameplayTag, TEXT("AI"));
-        		}
-        	}
-        
         	for (FConstPlayerControllerIterator Iterator = GetWorld()->GetPlayerControllerIterator(); Iterator; ++Iterator)
         	{
         		APlayerController* PC = Cast<APlayerController>(*Iterator);
@@ -115,7 +102,7 @@ Unreal Lyra Experience를 분석하고 적용해본 내용을 기록하기 위�
 **PTCommonSessionSubsystem**
 
 - 기존의 Lyra에서는 GameFeature와 ExperienceDefinition을 이용해 각 씬을 갱신하거나 Experience를 관리한다.
-- 해당 프로젝트에서도 GameFeature를 이용하는 것이 좋지만 Experinece 방식을 좀 더 이해하기 위해서 CommonSessionSubsystem을 구현했다.
+- 해당 프로젝트에서는 TableID를 기반으로 GameFeature를 로드할 수 있도록 진행했다.
 - MoveSessionByTableID
     - 씬에 관련된 데이터 테이블을 기반으로 씬이동을 진행한다.
         
