@@ -104,34 +104,73 @@ Project PT를 진행하면서 기존 Unity에서 사용했던 UI 관리 방식�
         
 - UCommonActivatableWidgetBase
     - UI 위젯을 동적으로 생성하고 캐싱하여 UI 재사용이 가능하도록 구현
-    - 주요 코드
-        
-        ```csharp
-        UUserWidget* UCommonActivatableWidgetBase::CreateWidgetClass(TSubclassOf<UUserWidget> WidgetClass)
-        { 
-            if (!WidgetClass)
+        - 주요 코드
+            
+            ```csharp
+            UUserWidget* UCommonActivatableWidgetBase::CreateWidgetClass(TSubclassOf<UUserWidget> WidgetClass, bool AutoActive)
             {
-                UE_LOG(LogTemp, Error, TEXT("[UCommonActivatableWidgetBase] This Widget Class Is nullptr"));
-                return nullptr;
+            	if (!WidgetClass)
+            	{
+            		UE_LOG(LogTemp, Error, TEXT("[UCommonActivatableWidgetBase] This Widget Class Is nullptr"));
+            		return nullptr;
+            	}
+            
+            	FUserWidgetData* Widget = GetWidgetData(WidgetClass);
+            	if (Widget)
+            	{
+            		if (AutoActive)
+            			Widget->SetActiveWidget(true);
+            		return Widget->GetWidget();
+            	}
+            
+            	//Create Widget
+            	FUserWidgetData NewWidgetData = FUserWidgetData::CreateWidgetData(this, WidgetClass);
+            	if (AutoActive)
+            	{
+            		NewWidgetData.SetActiveWidget(true);
+            	}
+            
+            	//Add CacheWidgets
+            	FName WidgetClassName = WidgetClass.Get()->GetDefaultObjectName();
+            	CacheWidgets.Add(NewWidgetData);
+            
+            	return NewWidgetData.GetWidget();
             }
-        
-            // 기존에 생성된 위젯이 있으면 반환
-            UUserWidget* Widget = GetWidget(WidgetClass);
-            if (Widget)
+            ```
+            
+    - UCommonActivatableWidgetBase가 비활성화 되면 UCommonActivatableWidgetBase에서 관리되고있는 위젯 UI를 비활성화되기 전 보였던 위젯을 저장할 수 있도록 구현
+        - 주요 코드
+            
+            ```csharp
+            void UCommonActivatableWidgetBase::NativeOnActivated()
             {
-                return Widget;
+            	Super::NativeOnActivated();
+            
+            	if (!PrevVisibleWidgets.IsEmpty())
+            	{
+            		for (FUserWidgetData& WidgetInfo : PrevVisibleWidgets)
+            		{
+            			WidgetInfo.SetActiveWidget(true);
+            		}
+            
+            		PrevVisibleWidgets.Empty();
+            	}
             }
-        
-            // 새로운 위젯 생성
-            UWorld* World = GetWorld();
-            APlayerController* PlayerController = UGameplayStatics::GetPlayerController(World, 0);
-            Widget = CreateWidget<UUserWidget>(PlayerController, WidgetClass);
-            Widget->AddToViewport();
-        
-            // 생성된 위젯을 캐싱하여 재사용
-            FName WidgetClassName = WidgetClass.Get()->GetDefaultObjectName();
-            CacheWidgets.Add(WidgetClassName, Widget);
-        
-            return Widget;
-        }
-        ```
+            
+            void UCommonActivatableWidgetBase::NativeOnDeactivated()
+            {
+            	Super::NativeOnDeactivated();
+            
+            	if (!CacheWidgets.IsEmpty())
+            	{
+            		for (FUserWidgetData& WidgetInfo : CacheWidgets)
+            		{
+            			if (WidgetInfo.IsActivated())
+            			{
+            				PrevVisibleWidgets.Add(WidgetInfo);
+            				WidgetInfo.SetActiveWidget(false);
+            			}
+            		}
+            	}
+            }
+            ```
