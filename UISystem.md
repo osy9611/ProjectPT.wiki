@@ -138,7 +138,7 @@ Project PT를 진행하면서 기존 Unity에서 사용했던 UI 관리 방식�
             }
             ```
             
-    - UCommonActivatableWidgetBase가 비활성화 되면 UCommonActivatableWidgetBase에서 관리되고있는 위젯 UI를 비활성화되기 전 보였던 위젯을 저장할 수 있도록 구현
+    - "UCommonActivatableWidgetBase가 비활성화될 때, 해당 클래스에서 관리 중인 위젯 UI의 상태를 저장하여 비활성화되기 전 표시되었던 위젯을 다시 표시할 수 있도록 구현
         - 주요 코드
             
             ```csharp
