@@ -56,21 +56,87 @@ Unreal의 InputSystem에 대해서 분석하고 정리한 내용
 - PTInputComponent
     - BindNativeActions
         - C++코드에서 작성한 함수를 BindAction으로 등록하도록 구현
+        - 주요 코드
             
-            <p align=><img src="https://github.com/user-attachments/assets/f7999439-06a0-4b1d-b9b8-081d869302f6" width="70%" height="70%"></p>
+            ```csharp
+            template <class UserClass, typename FuncType>
+            void UPTInputComponent::BindNativeAction(const UPTInputConfig* InputConfig, const FGameplayTag& InputTag, ETriggerEvent TriggerEvent, UserClass* Object, FuncType Func, bool bLogIfNotFound)
+            {
+            	check(InputConfig);
+            
+            	if (const UInputAction* IA = InputConfig->FindNativeInputActionForTag(InputTag, bLogIfNotFound))
+            		BindAction(IA, TriggerEvent, Object, Func);
+            }
+            ```
             
     - BindAbilityActions
         - GAS 이벤트를 BindAction으로 등록 하도록 구현
         - 초기에는 해당 부분도 BindNativeActions과 통합해서 사용했지만 추후 라이라 분석을 통해서 다음과 같이 분리를 진행했다.
-            <p align=><img src="https://github.com/user-attachments/assets/0f774959-59ae-4bc2-8c4e-b9c9502e63b0" width="70%" height="70%"></p>
-
+        - 주요 코드
+            
+            ```csharp
+            template <class UserClass, typename PressedFuncType, typename ReleasedFuncType>
+            void UPTInputComponent::BindAbilityActions(const UPTInputConfig* InputConfig, UserClass* Object, PressedFuncType PressedFunc, ReleasedFuncType ReleasedFunc, TArray<uint32>& BindHandles)
+            {
+            	check(InputConfig);
+            
+            	//AbilityAction에 대해서는 그냥 모든 InputAction에 다 바인딩 시킨다
+            	for (const FPTInputAction& Action : InputConfig->AbilityInputActions)
+            	{
+            		if (Action.InputAction && Action.InputTag.IsValid())
+            		{
+            			if (PressedFunc)
+            				BindHandles.Add(BindAction(Action.InputAction, ETriggerEvent::Triggered, Object, PressedFunc, Action.InputTag).GetHandle());
+            
+            			if (ReleasedFunc)
+            				BindHandles.Add(BindAction(Action.InputAction, ETriggerEvent::Completed, Object, ReleasedFunc, Action.InputTag).GetHandle());
+            		}
+            	}
+            }
+            ```
+            
 - GAS Input 처리
     
     > 처음 GAS를 처리할때 각 입력 이벤트를 각각 처리해서 Bind를 진행했다.
     라이라 분석 후  AbilitySystemComponent에 핸들을 등록해서 사용하는 방식을 사용했다.
     > 
     - InputPress 또는 InputReleased 이벤트가 들어오면 필요한 핸들에 등록
-        <p align=><img src="https://github.com/user-attachments/assets/22dd7b21-044d-40d9-b8e2-b840c517f2ed" width="70%" height="70%"></p>
-
+        - 주요 코드
+            
+            ```csharp
+            oid UPTAbilitySystemComponent::AbilityInputTagPressed(const FGameplayTag& InputTag)
+            {
+            	if (InputTag.IsValid())
+            	{
+            		for (const FGameplayAbilitySpec& AbilitySpec : ActivatableAbilities.Items)
+            		{
+            			if (AbilitySpec.Ability && (AbilitySpec.DynamicAbilityTags.HasTagExact(InputTag)))
+            			{
+            
+            				InputPressedSpecHandles.AddUnique(AbilitySpec.Handle);
+            				InputHeldSpecHandles.AddUnique(AbilitySpec.Handle);
+            			}
+            		}
+            	}
+            }
+            ```
+            
     - 핸들에 등록된 이벤트를 검색해 등록된 핸들이 있다면 GAS를 실행
-        <p align=><img src="https://github.com/user-attachments/assets/7692c9ad-34bc-4edb-8326-489d3e3939df" width="70%" height="70%"></p>
+        - 주요 코드
+            
+            ```csharp
+            for (const FGameplayAbilitySpecHandle& Handle : InputHeldSpecHandles)
+            {
+            	if (const FGameplayAbilitySpec* AbilitySpec = FindAbilitySpecFromHandle(Handle))
+            	{
+            		if (AbilitySpec->Ability && !AbilitySpec->IsActive())
+            		{
+            			const UPTGameplayAbility* AbilityCDO = CastChecked<UPTGameplayAbility>(AbilitySpec->Ability);
+            
+            			if (AbilityCDO->ActivationPolicy == EPTAbilityActivationPolicy::WhileInputActive)
+            				ExecuteHandles.AddUnique(AbilitySpec->Handle);
+            		}
+            	}
+            }
+            
+            ```
