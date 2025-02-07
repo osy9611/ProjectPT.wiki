@@ -1,29 +1,20 @@
-# 언리얼 토이 프로젝트 ProjectPT 제작기
+#  ProjectPT Wiki
 
-Unity 프로젝트에서 작업했던 경험을 토대로 Unreal을 공부하면서 적용해보는 토이 프로젝트입니다.
+ProjectPT는 Unreal Engine 학습을 위한 연구 프로젝트입니다.  
+Unity에서 사용했던 시스템을 Unreal에 맞게 변환하고, Unreal 기능을 연구합니다.
 
-위키에는 Unity에서 사용했던 기술(TableGenerator, AssetManager 등)을 Unreal과 비교하면서 적용한 기록 및 Unreal의 시스템(GAS, Experience 등)을 정리하려고 합니다.
+##  주요 기술 정리
+| 기능  | 설명 |
+|------|------|
+| [ Gameplay Ability System](https://github.com/osy9611/ProjectPT/wiki/Gameplay-Ability-System) | GAS를 이용한 능력/스킬 시스템 구현 |
+| [ Experience](https://github.com/osy9611/ProjectPT/wiki/Experience) | Lyra의 Experience 시스템 분석 및 적용 |
+| [ GameFeature](https://github.com/osy9611/ProjectPT/wiki/GameFeature) | 모듈화된 게임 기능 추가 및 관리 |
+| [ DataTable](https://github.com/osy9611/ProjectPT/wiki/DataTable) | CSV 기반 데이터 테이블 관리 및 직렬화 |
+| [ UI 시스템](https://github.com/osy9611/ProjectPT/wiki/UISystem) | GameplayTag 기반 UI 계층 관리 |
+| [ AI 시스템](https://github.com/osy9611/ProjectPT/wiki/AI) | AIComponent 및 Perception 기반 AI 구현 |
+| [ AssetManager](https://github.com/osy9611/ProjectPT/wiki/AssetManager) | Unreal의 AssetManager를 활용한 리소스  |
+| [ Subsystems](https://github.com/osy9611/ProjectPT/wiki/Subsystem) | Unity에서 적용했던 Manager를 Subsystem으로 변환 |
 
-Unity 프로젝트를 경험하면서 작업한 코드들은 다음 링크에서 확인이 가능합니다.
-
-(https://github.com/osy9611/ProjectT)
-
-* [Gameplay Ability System](https://github.com/osy9611/ProjectPT/wiki/Gameplay-Ability-System)
-
-* [Experience](https://github.com/osy9611/ProjectPT/wiki/Experience)
-
-* [GameFeature](https://github.com/osy9611/ProjectPT/wiki/GameFeature)
-
-* [DataTable](https://github.com/osy9611/ProjectPT/wiki/DataTable)
-
-* [AssetManager](https://github.com/osy9611/ProjectPT/wiki/AssetManager)
-
-* [CameraSystem](https://github.com/osy9611/ProjectPT/wiki/Camera-System)
-
-* [InputSystem](https://github.com/osy9611/ProjectPT/wiki/InputSystem)
-
-* [Subsystems](https://github.com/osy9611/ProjectPT/wiki/Subsystem)
-
-* [UISystem](https://github.com/osy9611/ProjectPT/wiki/UISystem)
-
-* [AI](https://github.com/osy9611/ProjectPT/wiki/AI)
+##  프로젝트 목표
+1. Unreal Engine의 핵심 시스템 (GAS, Experience, AI, UI 등) 학습 및 적용
+2. Unity에서 사용했던 시스템을 Unreal 스타일로 변환하여 비교 분석
