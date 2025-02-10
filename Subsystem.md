@@ -15,6 +15,7 @@ Unity에서 개별 Manager 클래스로 관리하던 시스템을 Unreal의 `Gam
 | [**SoundSubSystem**](https://github.com/osy9611/ProjectPT/wiki/SoundSubsystem) | BGM 및 SFX를 관리하는 전역 사운드 시스템 |
 | [**ObjectPoolSubsystem**](https://github.com/osy9611/ProjectPT/wiki/ObjectPoolSubsystem) | 메모리 최적화를 위한 오브젝트 풀링 시스템 |
 | [**ObjectSubSystem**](https://github.com/osy9611/ProjectPT/wiki/ObjectSubsystem) | 게임 내 오브젝트 생성을 관리하는 전역 시스템 |
+| [**ClientLocalStorage**](https://github.com/osy9611/ProjectPT/wiki/Client-Local-Storage) | 클라이언트 설정, 진행 데이터 등을 저장 및 관리하는 시스템 |
 
 ---
 
