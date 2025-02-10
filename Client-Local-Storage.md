@@ -11,31 +11,14 @@ Unreal의 SaveGame을 활용한 Client Local Storage를 구현한 내용을 정�
 
 ### Unity에서의 Client Local Storage
 
-> Unity에서는 SaveGame 같은 기능이 없어 직접 구현을 했었다.
-해당 내용에서는 어떻게 구현을 진행했는지 간단하게 설명을 진행하고 넘어가려고 한다.
+> Unity에서는 SaveGame 같은 기능이 없어 직접 구현을 했었다.  
+> 해당 내용에서는 어떻게 구현을 진행했는지 간단하게 설명을 진행하고 넘어가려고 한다.
 > 
 - 주요 기능
-    - BinaryFormatter를 사용하여 데이터를 바이너리 파일로 저장 및 불러오기
-    - 여러 저장소를 ClientLocalStorageManager에서 관리
-    - 주요 코드
-        
-        ```csharp
-        public void BinarySerialize<T>(T t, string fileName, FileMode streamType = FileMode.Create)
-        {
-            var defaultFullPath = assetFolderPath + defaultFolder;
-            if (!Directory.Exists(defaultFullPath))
-            {
-                Directory.CreateDirectory(defaultFullPath);
-            }
-        
-            BinaryFormatter formatter = new BinaryFormatter();
-            FileStream stream = new FileStream($"{defaultFullPath}/{fileName}", streamType);
-            formatter.Serialize(stream, t);
-            stream.Close();
-        
-            SetIsDirty<T>(false);
-        }
-        ```
+  - BinaryFormatter를 사용하여 데이터를 바이너리 파일로 저장 및 불러오기
+  - 여러 저장소를 `ClientLocalStorageManager`에서 관리  
+- 더 자세한 내용은 아래의 링크에서 확인이 가능하다.
+  - [Unity Client Local Storage](https://github.com/osy9611/ProjectT/wiki/Client-Local-Storage)
         
 
 ### Unreal에서의 ClientLocalStorage
