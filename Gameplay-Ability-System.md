@@ -2,157 +2,105 @@
 
 <aside>
 
-프로젝트를 진행하며 GAS 적용 내용을 정리했다.
-
-PTGameAbility를 상속한 클래스나 일부 코드는 문서의 양이 많아지는 관계로 전체 구조만 정리했다
+이 문서는 Gameplay Ability System (GAS)을 프로젝트에 적용한 내용을 정리한 문서이다.
+PTGameAbility를 상속한 개별 클래스는 제외하고, 전체적인 구조와 핵심 기능을 설명했다.
 
 </aside>
 
 ### PTAbilitySystemComponent
 
-- AbilitySpecInputPressed 와 AbilitySpecInputReleased 를 구현해 입력 이벤트시 발생 시 해당 GameAbility를 실행할 수 있도록 구현
-- 각 Ability 처리는 GameplayTag를 이용해 GameAbility를 실행할 수 있도록 구현
-- 주요 코드
-    
-    ```csharp
-    void UPTAbilitySystemComponent::AbilitySpecInputPressed(FGameplayAbilitySpec& Spec)
-    {
-        Super::AbilitySpecInputPressed(Spec);
-    
-        if (Spec.IsActive())
-            InvokeReplicatedEvent(EAbilityGenericReplicatedEvent::InputPressed, Spec.Handle, Spec.ActivationInfo.GetActivationPredictionKey());
-    }
-    
-    void UPTAbilitySystemComponent::AbilitySpecInputReleased(FGameplayAbilitySpec& Spec)
-    {
-        Super::AbilitySpecInputPressed(Spec);
-    
-        if (Spec.IsActive())
-            InvokeReplicatedEvent(EAbilityGenericReplicatedEvent::InputReleased, Spec.Handle, Spec.ActivationInfo.GetActivationPredictionKey());
-    }
-    ```
-    
+- 입력 이벤트 감지 및 Ability 실행
+    - 플레이어의 입력이 감지되면 `AbilitySpecInputPressed` 또는 `AbilitySpecInputReleased` 가 호출된다.
+    - `InvokeReplicatedEvent`를 사용해 해당 Ability를 실행할 수 있도록 처리했다.
+    - `GameplayTag`를 활용해 특정 Ability를 실행할 수 있도록 설계했다.
+    - 주요 코드
+        
+        ```csharp
+        void UPTAbilitySystemComponent::AbilitySpecInputPressed(FGameplayAbilitySpec& Spec)
+        {
+            Super::AbilitySpecInputPressed(Spec);
+        
+            if (Spec.IsActive())
+                InvokeReplicatedEvent(EAbilityGenericReplicatedEvent::InputPressed, 
+                                      Spec.Handle, 
+                                      Spec.ActivationInfo.GetActivationPredictionKey());
+        }
+        
+        void UPTAbilitySystemComponent::AbilitySpecInputReleased(FGameplayAbilitySpec& Spec)
+        {
+            Super::AbilitySpecInputReleased(Spec);
+        
+            if (Spec.IsActive())
+                InvokeReplicatedEvent(EAbilityGenericReplicatedEvent::InputReleased, Spec.Handle, Spec.ActivationInfo.GetActivationPredictionKey());
+        }
+        ```
+        
 
 ### PTAttributeSet
 
-- Skill Table 및 캐릭터의 능력치 정보를 관리하기 위해서 구현
-- PTCharacter_AttributeSet : 플레이어의 능력치 관리를 위함
+- 캐릭터 & AI 능력치를 관리
+    - `TCharacter_AttributeSet` → 플레이어의 **체력, 스킬 정보** 관리
+    - `PTAI_AttributeSet` → AI 몬스터의 **체력, 스킬 정보** 관리
+        
+        
+        | 클래스명 | 역할 |
+        | --- | --- |
+        | PTCharacter_AttributeSet | 플레이어의 채력, 스킬 정보 관리 |
+        | PTAI_AttributeSet | AI 몬스터의 체력, 스킬 정보 관리 |
+        | PostGameplayEffectExecute | 능력치가 변경될 때 UI 및 AI  상태 업데이트 |
+        | InitAttributeSet | 캐릭터/몬스터 데이터 테이블에서 초기 능력치 로드 |
+- 예제 코드 - 체력 변경 시 UI 업데이트
     
     ```csharp
     void UPTCharacter_AttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCallbackData& Data)
     {
-    	Super::PostGameplayEffectExecute(Data);
+        Super::PostGameplayEffectExecute(Data);
     
-    	if (Data.EvaluatedData.Attribute == GetHealthAttribute())
-    	{
-    		const FPTGameplayTags& GameplayTags = FPTGameplayTags::Get();
-    		UGameplayMessageSubsystem& MessageSubsystem = UGameplayMessageSubsystem::Get(this);
+        if (Data.EvaluatedData.Attribute == GetHealthAttribute())
+        {
+            const FPTGameplayTags& GameplayTags = FPTGameplayTags::Get();
+            UGameplayMessageSubsystem& MessageSubsystem = UGameplayMessageSubsystem::Get(this);
     
-    		float HealthRatio = GetHealth()/ GetMaxHealth();
-    		FUIHPMessage UIHealthMessage;
-    		UIHealthMessage.HealthAmount = HealthRatio;
+            float HealthRatio = GetHealth() / GetMaxHealth();
+            FUIHPMessage UIHealthMessage;
+            UIHealthMessage.HealthAmount = HealthRatio;
     
-    		MessageSubsystem.BroadcastMessage(GameplayTags.UI_Event_Health, UIHealthMessage);
-    	}
-    }
-    
-    void UPTCharacter_AttributeSet::InitAttributeSet(FString RowName)
-    {
-    	//Character와 관련된 데이터를 입력해서 등록해주면 될거같다.
-    	if (UDataManagerSubsystem* DataManager = GetWorld()->GetGameInstance()->GetSubsystem<UDataManagerSubsystem>())
-    	{
-    		FPlayerData PlayerData = *DataManager->FindData<FPlayerData>(RowName);
-    
-    		Health = PlayerData.HP;
-    		MaxHealth = PlayerData.HP;
-    		Skill_Default = *DataManager->FindData<FSkillData>(FString::FromInt(PlayerData.Skill_Default));
-    		Skill_Q = *DataManager->FindData<FSkillData>(FString::FromInt(PlayerData.Skill_Q));
-    	}
+            MessageSubsystem.BroadcastMessage(GameplayTags.UI_Event_Health, UIHealthMessage);
+        }
     }
     ```
     
-- PTAI_AttributeSet : AI 능력치 관리를 위함
-    
-    ```csharp
-    void UPTAI_AttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCallbackData& Data)
-    {
-    	Super::PostGameplayEffectExecute(Data);
-    
-    	if (Data.EvaluatedData.Attribute == GetHealthAttribute())
-    	{
-    		float NowHealth = GetHealth();
-    		if (NowHealth <= 0)
-    		{
-    			UAbilitySystemComponent* ASC = GetOwningAbilitySystemComponent();
-    			if (UPTAIComponent* AIComp = UPTAIComponent::FindAIComponent(ASC->GetAvatarActor()))
-    			{
-    				AIComp->StartDeath();
-    			}
-    		}
-    	}
-    }
-    
-    void UPTAI_AttributeSet::InitAttributeSet(FString RowName)
-    {
-    	Super::InitAttributeSet(RowName);
-    	if (UDataManagerSubsystem* DataManager = GetWorld()->GetGameInstance()->GetSubsystem<UDataManagerSubsystem>())
-    	{
-    		Skill_Default = *DataManager->FindData<FSkillData>("1001");
-    
-    		FMonsterData* MonsterData = DataManager->FindData<FMonsterData>(RowName);
-    		if (MonsterData)
-    		{
-    			Health = MonsterData->HP;
-    			MaxHealth = MonsterData->HP;
-    
-    			Skill_Default = *DataManager->FindData<FSkillData>(FString::FromInt(MonsterData->Skill1));
-    		}
-    	}
-    }
-    ```
-    
+- 추가 설명
+    - PostGameplayEffectExecute는 GAS에서 능력치가 변경될 때 호출되는 함수이다.
+    - 이 코드를 통해 플레이어 체력이 변하면 UI에 반영되도록 설계했다.
 
 ### UPTGameplayAbility
 
-- GameplayAbility를 처리할 때 공용적으로 사용하기 위해서 만들어진 부모 클래스
-- AI, Player Character 및 Actor Component 클래스를 얻기위한 기능 구현
-    
-    ```csharp
-    APTCharacter* UPTGameplayAbility::GetPTCharacterFromActorInfo()
-    {
-        return CurrentActorInfo ? Cast<APTCharacter>(CurrentActorInfo->AvatarActor.Get()) : nullptr;
-    }
-    
-    APTAICharacter* UPTGameplayAbility::GetPTAICharacterFromActorInfo()
-    {
-        return CurrentActorInfo ? Cast<APTAICharacter>(CurrentActorInfo->AvatarActor.Get()) : nullptr;
-    }
-    
-    ```
-    
-- GameplayAbility 실행 시 카메라 모드를 변경하기 위한 기능 구현
-    
-    ```csharp
-    void UPTGameplayAbility::SetCameraMode(TSubclassOf<UPTCameraMode> CameraMode, bool UseFovOffset)
-    {
-        if (UPTHeroComponent* HeroComponent = GetPTHeroComponentFromActorInfo())
+- Ability 실행 시 캐릭터 정보 가져오기
+    - `GetPTCharacterFromActorInfo()` → 플레이어 캐릭터 가져오기
+    - `GetPTAICharacterFromActorInfo()` → AI 캐릭터 가져오기
+    - 예제 코드
+        
+        ```csharp
+        APTCharacter* UPTGameplayAbility::GetPTCharacterFromActorInfo()
         {
-            HeroComponent->SetAbilityCameraMode(CameraMode, CurrentSpecHandle, UseFovOffset);
-            ActiveCameraMode = CameraMode;
+            return CurrentActorInfo ? Cast<APTCharacter>(CurrentActorInfo->AvatarActor.Get()) : nullptr;
         }
-     }
-    
-    void UPTGameplayAbility::ClearCameraMode(bool UseFovOffset)
-    {
-        if (ActiveCameraMode)
+        
+        ```
+        
+- Gameplay Ability 실행 시 카메라 모드 변경
+    - `SetCameraMode`로 카메라 모드 적용 → Ability 실행 후 `ClearCameraMode`로 원래 상태 복귀
+    - 예제 코드
+        
+        ```csharp
+        void UPTGameplayAbility::SetCameraMode(TSubclassOf<UPTCameraMode> CameraMode, bool UseFovOffset)
         {
             if (UPTHeroComponent* HeroComponent = GetPTHeroComponentFromActorInfo())
             {
-                HeroComponent->ClearAbilityCameraMode(CurrentSpecHandle, UseFovOffset);
+                HeroComponent->SetAbilityCameraMode(CameraMode, CurrentSpecHandle, UseFovOffset);
+                ActiveCameraMode = CameraMode;
             }
-    
-            ActiveCameraMode = nullptr;
         }
-    }
-    
-    ```
+        
+        ```
