@@ -39,12 +39,64 @@ Unity에서는 Addressable을 사용해서 리소스를 관리했었다. Unreal�
 | **비동기 로드 방식** | `RequestAsyncLoad`로 비동기 로드 수행. 완료 시 콜백 호출. | `Addressables.LoadAssetAsync`로 비동기 로드 수행. 핸들 반환. |
 | **메모리 관리** | GC로 자동 관리. 하지만 언로드를 명시적으로 호출해야 메모리 해제 가능. | 핸들 해제 및 명시적 `Addressables.Release` 호출 필요. |
 
-### 어떻게 적용했는가?
+### Unreal에서 구현한 AssetManager
 
-- 리소스 동기/ 비동기 로드를 할 수 있도록 기능추가
-    - 비동기의 경우에는 로드가 완료되었으면 CallBack 함수를 호출해 결과를 전달할 수 있도록 구현했다.
-        - 사용예시
-            
-            ![image 1](https://github.com/user-attachments/assets/d5b2e8ad-e100-4a4a-9e04-c6e0b636d2ba)
+- 동기 로드
+    
+    ```csharp
+    template<typename AssetType>
+    AssetType* UPTAssetManager::GetAsset(const TSoftObjectPtr<AssetType>& AssetPointer, bool bKeepMemory)
+    {
+    	AssetType* LoadedAsset = nullptr;
+    
+    	const FSoftObjectPath& AssetPath = AssetPointer.ToSoftObjectPath();
+    	if (AssetPath.IsValid())
+    	{
+    		LoadedAsset = AssetPointer.Get();
+    		if (!LoadedAsset)
+    		{
+    			LoadedAsset = Cast<AssetType>(SynchronusLoadAsset(AssetPath));
+    
+    			//ensureAlwaysMsgf : 실행 중지하지 않고 오류 보고
+    			ensureAlwaysMsgf(LoadedAsset, TEXT("Failed to loaded asset [%s]"), *AssetPointer.ToString());
+    
+    			if (LoadedAsset && bKeepMemory)
+    			{
+    				//여기서 AddLoadAsset은 메모리에 상주하기 위한 장치라고 생각하면 됨
+    				// - 한번 등록되면 직접 내리지 않는한 Unloaded가 되지 않음(캐싱된다는 의미)
+    				Get().AddLoadedAsset(Cast<UObject>(LoadedAsset));
+    			}
+    		}
+    	}
+    
+    	return LoadedAsset;
+    }
+    ```
+    
+- 비동기 로드
+    
+    ```csharp
+    template <typename AssetType>
+    void UPTAssetManager::GetAssetAsync(const TSoftObjectPtr<AssetType>& AssetPointer, TFunction<void(UObject*)> callback, bool bKeepInMemory)
+    {
+    	const FSoftObjectPath& AssetPath = AssetPointer.ToSoftObjectPath();
+    	if (AssetPath.IsValid())
+    	{
+    		AssetType* LoadedAsset = nullptr;
+    
+    		LoadedAsset = AssetPointer.Get();
+    		if (!LoadedAsset)
+    		{
+    			AsynchronusLoadAsset(AssetPath, [bKeepInMemory, callback](UObject* result)
+    				{
+    					if (result && bKeepInMemory)
+    						Get().AddLoadedAsset(result);
+    
+    					callback(result);
+    				});
+    		}
+    	}
+    }
+    ```
 
             
