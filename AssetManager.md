@@ -32,12 +32,12 @@ Unity에서는 Addressable을 사용해서 리소스를 관리했었다. Unreal�
     LoadObject와 AssetManager를 같이 사용하게 되면 동일한 에셋이 여러 번 로드될 수 있다.
 - Unity의 Addressable과의 차이점
 
-| **기능** | **AssetManager** | **Addressables (Unity)** |
-| --- | --- | --- |
-| **핸들 관리** | `FStreamableHandle`로 추적 가능. 필수는 아니며 필요에 따라 관리. | `AsyncOperationHandle`을 명시적으로 관리. 메모리 해제를 위해 핸들 릴리즈 필요. |
-| **중복 로딩 방지** | 자동으로 중복 로드 방지. 동일 리소스 요청 시 기존 핸들 재사용. | 자동으로 중복 로드 방지. 동일 리소스 요청 시 핸들 재사용. |
-| **비동기 로드 방식** | `RequestAsyncLoad`로 비동기 로드 수행. 완료 시 콜백 호출. | `Addressables.LoadAssetAsync`로 비동기 로드 수행. 핸들 반환. |
-| **메모리 관리** | GC로 자동 관리. 하지만 언로드를 명시적으로 호출해야 메모리 해제 가능. | 핸들 해제 및 명시적 `Addressables.Release` 호출 필요. |
+  | **기능** | **AssetManager** | **Addressables (Unity)** |
+  | --- | --- | --- |
+  | **핸들 관리** | `FStreamableHandle`로 추적 가능. 필수는 아니며 필요에 따라 관리. | `AsyncOperationHandle`을 명시적으로 관리. 메모리 해제를 위해 핸들 릴리즈 필요. |
+  | **중복 로딩 방지** | 자동으로 중복 로드 방지. 동일 리소스 요청 시 기존 핸들 재사용. | 자동으로 중복 로드 방지. 동일 리소스 요청 시 핸들 재사용. |
+  | **비동기 로드 방식** | `RequestAsyncLoad`로 비동기 로드 수행. 완료 시 콜백 호출. | `Addressables.LoadAssetAsync`로 비동기 로드 수행. 핸들 반환. |
+  | **메모리 관리** | GC로 자동 관리. 하지만 언로드를 명시적으로 호출해야 메모리 해제 가능. | 핸들 해제 및 명시적 `Addressables.Release` 호출 필요. |
 
 ### Unreal에서 구현한 AssetManager
 
