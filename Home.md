@@ -6,7 +6,7 @@ Unity에서 사용했던 시스템을 Unreal에 맞게 변환하고, Unreal 기�
 ## Contents
 | 콘텐츠  | 설명 |
 |------|------|
-| [ Mail](https://github.com/osy9611/ProjectPT/wiki/Gameplay-Ability-System) | 스타레일 메일 시스템 모작 |
+| [ Mail](https://github.com/osy9611/ProjectPT/wiki/Mail) | 스타레일 메일 시스템 모작 |
 
 ##  주요 기술 정리
 | 기능  | 설명 |
