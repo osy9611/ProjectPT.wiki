@@ -6,6 +6,11 @@
 
 </aside>
 
+### 결과물
+
+![-Clipchamp-ezgif com-video-to-gif-converter (2)](https://github.com/user-attachments/assets/3d397b01-cf37-4e33-b9f5-4b65a8e188e9)
+
+
 ### AIComponent
 
 > AI 관련 초기화를 처리하는 컴포넌트이다. 
