@@ -1,3 +1,5 @@
+# Event
+
 <aside>
 
 해당 문서는 붕괴 스타레일의 이벤트 콘텐츠를 모작한 내용을 기록한 문서이다.
@@ -6,7 +8,7 @@
 
 ### 결과물
 
-https://github.com/user-attachments/assets/5df4f67d-9a0f-4b9f-8fdb-1de4435dd548
+[https://github.com/user-attachments/assets/5df4f67d-9a0f-4b9f-8fdb-1de4435dd548](https://github.com/user-attachments/assets/5df4f67d-9a0f-4b9f-8fdb-1de4435dd548)
 
 **주요 기능**
 
