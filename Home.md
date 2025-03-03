@@ -8,7 +8,7 @@ Unity에서 사용했던 시스템을 Unreal에 맞게 변환하고, Unreal 기�
 |------|------|
 | [ Mail](https://github.com/osy9611/ProjectPT/wiki/Mail) | 스타레일 메일 시스템 모작 |
 | [ Event](https://github.com/osy9611/ProjectPT/wiki/Event) | 스타레일 이벤트 시스템 모작 |
-
+| [ Inventory](https://github.com/osy9611/ProjectPT/wiki/Inventory) | 인벤토리 시스템 콘텐츠 제작 |
 
 ##  주요 기술 정리
 | 기능  | 설명 |
