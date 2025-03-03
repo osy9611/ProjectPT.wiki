@@ -1,4 +1,4 @@
-# 인벤토리
+# Inventory
 
 <aside>
 💡
