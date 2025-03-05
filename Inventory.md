@@ -17,7 +17,7 @@
     </td>
     <td align="center">
       <strong>Item Divide (나누기)</strong><br>
-      <img src="https://github.com/user-attachments/assets/35a93fce-c54a-4848-be31-b7206a9f195cc" width="80%" height="80%" alt="Item Divide GIF">
+      <img src="https://github.com/user-attachments/assets/35a93fce-c54a-4848-be31-b7206a9f195cc" width="100%" alt="Item Divide GIF">
   </tr>
 </table>
 
@@ -26,11 +26,11 @@
     </td>
     <td align="center">
       <strong>Item Category (필터링)</strong><br>
-      <img src="https://github.com/user-attachments/assets/fc5b7d2c-269a-48c9-bebe-053febaba079" width="80%" height="80%" alt="Item Category GIF">
+      <img src="https://github.com/user-attachments/assets/fc5b7d2c-269a-48c9-bebe-053febaba079" width="100%" alt="Item Category GIF">
     </td>
     <td align="center">
       <strong>Item Drag&Drop, Sort (정렬 및 이동)</strong><br>
-      <img src="https://github.com/user-attachments/assets/fdb81cc7-76ad-4d25-a369-d18db93e168a" width="80%" height="80%" alt="Item Drag&Drop, Sort GIF">
+      <img src="https://github.com/user-attachments/assets/fdb81cc7-76ad-4d25-a369-d18db93e168a" width="100%" alt="Item Drag&Drop, Sort GIF">
     </td>
 </table>
 
