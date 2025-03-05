@@ -7,8 +7,19 @@
 </aside>
 
 ### 결과물
+<table>
+  <tr>
+    <td align="center">
+      <strong>EventPage</strong><br>
+      <img src="https://github.com/user-attachments/assets/5df4f67d-9a0f-4b9f-8fdb-1de4435dd548" width="100%" alt="EventPage GIF">
+    </td>
+    <td align="center">
+      <strong>특정 조건 이벤트 해금 시</strong><br>
+      <img src="https://github.com/user-attachments/assets/9b02b55b-e05e-41fc-bd9d-e1a9325d688a" width="80%" alt="ConentsOpen GIF">
+    </td>
+  </tr>
+</table>
 
-![-Clipchamp2-ezgif com-video-to-gif-converter (1)](https://github.com/user-attachments/assets/5df4f67d-9a0f-4b9f-8fdb-1de4435dd548)
 
 **주요 기능**
 
