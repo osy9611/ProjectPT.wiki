@@ -15,7 +15,7 @@
     </td>
     <td align="center">
       <strong>특정 조건 이벤트 해금 시</strong><br>
-      <img src="https://github.com/user-attachments/assets/9b02b55b-e05e-41fc-bd9d-e1a9325d688a" width="80%" alt="ConentsOpen GIF">
+      <img src="https://github.com/user-attachments/assets/9b02b55b-e05e-41fc-bd9d-e1a9325d688a" width="80%" height="80%" alt="ConentsOpen GIF">
     </td>
   </tr>
 </table>
