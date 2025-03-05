@@ -15,7 +15,6 @@ Unity에서 사용했던 시스템을 Unreal에 맞게 변환하고, Unreal 기�
 |------|------|
 | [ UI 시스템](https://github.com/osy9611/ProjectPT/wiki/UISystem) | GameplayTag 기반 UI 계층 관리 |
 | [ DataTable](https://github.com/osy9611/ProjectPT/wiki/DataTable) | CSV 기반 데이터 테이블 관리 및 직렬화 |
-| [ AssetManager](https://github.com/osy9611/ProjectPT/wiki/AssetManager) | Unreal의 AssetManager를 활용한 리소스  |
 | [ Subsystems](https://github.com/osy9611/ProjectPT/wiki/Subsystem) | Unity에서 적용했던 Manager를 Subsystem으로 변환 |
 | [ CameraSystem](https://github.com/osy9611/ProjectPT/wiki/Camera-System) | 다양한 카메라 모드를 유연하게 관리 |
 | [ AI 시스템](https://github.com/osy9611/ProjectPT/wiki/AI) | AIComponent 및 Perception 기반 AI 구현 |
