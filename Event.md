@@ -14,12 +14,11 @@
       <img src="https://github.com/user-attachments/assets/5df4f67d-9a0f-4b9f-8fdb-1de4435dd548" width="100%" alt="EventPage GIF">
     </td>
     <td align="center">
-      <strong>특정 조건 이벤트 해금 시</strong><br>
-      <img src="https://github.com/user-attachments/assets/9b02b55b-e05e-41fc-bd9d-e1a9325d688a" width="80%" height="80%" alt="ConentsOpen GIF">
+      <strong>신규 이벤트 또는 특정 조건 이벤트 해금 시</strong><br>
+      <img src="https://github.com/user-attachments/assets/13566a22-e162-4f4b-ad3b-3f0599cd5f1c" width="80%" height="80%" alt="ConentsOpen GIF">
     </td>
   </tr>
 </table>
-
 
 **주요 기능**
 
