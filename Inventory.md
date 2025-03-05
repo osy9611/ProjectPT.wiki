@@ -8,7 +8,26 @@
 
 ### 결과물
 
-![-Clipchamp2-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/dee01e23-6909-4b33-af9e-c8e9306784d3)
+<table>
+  <tr>
+    <td align="center">
+      <strong>Item ToolTip</strong><br>
+      <img src="https://github.com/user-attachments/assets/fa4e9cc1-3381-494a-b769-99e0952175e3" width="100%" alt="Item ToolTip GIF">
+    </td>
+    <td align="center">
+      <strong>Item Divide</strong><br>
+      <img src="https://github.com/user-attachments/assets/35a93fce-c54a-4848-be31-b7206a9f195cc" width="80%" height="80%" alt="Item Divide GIF">
+    </td>
+    <td align="center">
+      <strong>Item Category</strong><br>
+      <img src="https://github.com/user-attachments/assets/fc5b7d2c-269a-48c9-bebe-053febaba079" width="80%" height="80%" alt="Item Category GIF">
+    </td>
+    <td align="center">
+      <strong>Item Drag&Drop, Sort </strong><br>
+      <img src="https://github.com/user-attachments/assets/fdb81cc7-76ad-4d25-a369-d18db93e168a" width="80%" height="80%" alt="Item Drag&Drop, Sort GIF">
+    </td>
+  </tr>
+</table>
 
 **주요 기능**
 
