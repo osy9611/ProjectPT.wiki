@@ -11,7 +11,7 @@ Project PT를 진행하면서 Unity에서 사용했던 UI 관리 방식을 Unrea
 
 **기존 Unity UI 시스템 개요**
 
-- Unity 에서는 UI를 Stack기반으로 관리하여 이전 UI 상태를 추적한느 방식을 사용했다.
+- Unity 에서는 UI를 Stack기반으로 관리하여 이전 UI 상태를 추적하는 방식을 사용했다.
 - UIManager가 UI 생성, 검색 및 제거를 직접 처리했다.
 
 **Uniyt에서 사용한 UI 구조**
