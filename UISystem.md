@@ -17,15 +17,15 @@ Project PT를 진행하면서 Unity에서 사용했던 UI 관리 방식을 Unrea
 **Uniyt에서 사용한 UI 구조**
 
 - **UI 타입 구분**
-    - `System` : 게임 시스템 UI 관련 타입
-    - `Dynamic` : 동적으로 생성되는 UI, Stack으로 추적되지 않음
-    - `Static` : 정적 UI, 최근 활성화된 UI를 Stack으로 관리
-- **UIManager**
-    - UI 생성 및 관리 담당
-    - Static UI의 경우 Stack을 활용해 이전 UI 상태를 추적
-    - UI 검색 및 생성 기능 제공
+    
+    
+    | UI 타입 | 설명 | 예시 |
+    | --- | --- | --- |
+    | `Static` | 항상 유지되는 UI (Stack으로 관리됨) | 메인 로비, 설정 창, 캐릭터 상태창 |
+    | `Dynamic` | 동적으로 생성되며 Stack으로 관리되지 않음 | 인벤토리, 퀘스트, UI, 아이템 정보창 |
+    | `System` | 게임 전역에서 사용되는 UI | 알림 메시지, 팝업 창 |
 
-### Unreal의 UISystem 적용 방식
+### Unreal의 UISystem 적용 과정
 
 > Unity에서 사용했던 UIManager 구조를 Unreal 에 맞게 변경하였다.
 > 
