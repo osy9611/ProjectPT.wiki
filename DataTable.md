@@ -11,7 +11,7 @@ Unity에서 사용했던 TableGenerator를 언리얼의 DataTable 시스템을 �
 **Unity에서 사용했던 방식**
 
 - 엑셀 파일을 기반으로 데이터 관리 + `.byte` 포맷 활용
-- Json/XML 대신 `.byte` ****포맷을 사용하여 최적화
+- Json/XML 대신 `.byte` 포맷을 사용하여 최적화
 
 **Unity에서 데이터 처리 과정**
 
