@@ -65,7 +65,7 @@ Project PT를 진행하면서 Unity에서 사용했던 UI 관리 방식을 Unrea
 
 **GameplayTag 기반 UI 계층 구조**
 
-- GaemeplayTag를 사용하여 UI를 효율적으로 관리
+- GameplayTag를 사용하여 UI를 효율적으로 관리
     
     ```csharp
     UI Layer
